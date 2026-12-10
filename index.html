@@ -191,20 +191,20 @@
   <header class="header-wrap">
     <nav class="top" aria-label="Main navigation">
       <a class="brand" href="./">
-        <svg class="nav-logo" viewBox="102 71 368 368" width="30" height="30" aria-hidden="true">
+        <svg class="nav-logo" viewBox="62 62 368 368" width="30" height="30" aria-hidden="true">
           <defs>
-            <linearGradient id="nbody" gradientUnits="userSpaceOnUse" x1="140" y1="92" x2="330" y2="390">
+            <linearGradient id="nbody" gradientUnits="userSpaceOnUse" x1="70" y1="70" x2="400" y2="400">
               <stop offset="0" stop-color="#38BDF8"/>
               <stop offset="0.55" stop-color="#2F6FED"/>
-              <stop offset="1" stop-color="#4F46E5"/>
+              <stop offset="1" stop-color="#1D4ED8"/>
             </linearGradient>
-            <linearGradient id="npulse" gradientUnits="userSpaceOnUse" x1="296" y1="0" x2="450" y2="0">
-              <stop offset="0" stop-color="#D8B4FE"/>
-              <stop offset="1" stop-color="#A855F7"/>
+            <linearGradient id="ntail" gradientUnits="userSpaceOnUse" x1="326" y1="326" x2="422" y2="422">
+              <stop offset="0" stop-color="#67E8F9"/>
+              <stop offset="1" stop-color="#06B6D4"/>
             </linearGradient>
           </defs>
-          <path fill-rule="evenodd" fill="url(#nbody)" d="M108 180 A148 88 0 0 1 404 180 A148 88 0 0 1 108 180 Z M152 180 A104 48 0 0 0 360 180 A104 48 0 0 0 152 180 Z M108 214 A148 78 0 0 0 262 291.9 L262 327.9 A148 84 0 0 1 108 244 Z M108 274 A148 78 0 0 0 316 345.3 L316 380.8 A148 84 0 0 1 108 304 Z"/>
-          <path d="M300 310 L330 310 L352 278 L388 400 L414 310 L446 310" fill="none" stroke="url(#npulse)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+          <path fill="url(#nbody)" d="M70 166 A96 96 0 0 1 166 70 V166 Z M186 70 H282 V166 H186 Z M302 70 A96 96 0 0 1 398 166 H302 Z M302 186 H398 V282 H302 Z M186 302 H282 V398 H186 Z M70 302 A96 96 0 0 0 166 398 V302 Z M70 186 H166 V282 H70 Z"/>
+          <rect class="nav-tail" x="326" y="326" width="96" height="96" fill="url(#ntail)"/>
         </svg>
         <span class="brand-name">Querithm</span>
       </a>
@@ -227,23 +227,26 @@
       <div class="hero-brand-row">
         <div class="logo-stage">
           <div class="logo-halo" aria-hidden="true"></div>
-          <svg class="hero-icon" viewBox="102 71 368 368" width="76" height="76" role="img" aria-label="Querithm logo">
+          <svg class="hero-icon" viewBox="62 62 368 368" width="76" height="76" role="img" aria-label="Querithm logo">
             <defs>
-              <linearGradient id="hbody" gradientUnits="userSpaceOnUse" x1="140" y1="92" x2="330" y2="390">
+              <linearGradient id="hbody" gradientUnits="userSpaceOnUse" x1="70" y1="70" x2="400" y2="400">
                 <stop offset="0" stop-color="#38BDF8"/>
                 <stop offset="0.55" stop-color="#2F6FED"/>
-                <stop offset="1" stop-color="#4F46E5"/>
+                <stop offset="1" stop-color="#1D4ED8"/>
               </linearGradient>
-              <linearGradient id="hpulse" gradientUnits="userSpaceOnUse" x1="296" y1="0" x2="450" y2="0">
-                <stop offset="0" stop-color="#D8B4FE"/>
-                <stop offset="1" stop-color="#A855F7"/>
+              <linearGradient id="htail" gradientUnits="userSpaceOnUse" x1="326" y1="326" x2="422" y2="422">
+                <stop offset="0" stop-color="#67E8F9"/>
+                <stop offset="1" stop-color="#06B6D4"/>
               </linearGradient>
             </defs>
-            <path class="db-tier-1" fill-rule="evenodd" fill="url(#hbody)" d="M108 180 A148 88 0 0 1 404 180 A148 88 0 0 1 108 180 Z M152 180 A104 48 0 0 0 360 180 A104 48 0 0 0 152 180 Z"/>
-            <path class="db-tier-2" fill-rule="evenodd" fill="url(#hbody)" d="M108 214 A148 78 0 0 0 262 291.9 L262 327.9 A148 84 0 0 1 108 244 Z"/>
-            <path class="db-tier-3" fill-rule="evenodd" fill="url(#hbody)" d="M108 274 A148 78 0 0 0 316 345.3 L316 380.8 A148 84 0 0 1 108 304 Z"/>
-            <path class="pulse-base" d="M300 310 L330 310 L352 278 L388 400 L414 310 L446 310" fill="none" stroke="url(#hpulse)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
-            <path class="pulse-path" pathLength="100" d="M300 310 L330 310 L352 278 L388 400 L414 310 L446 310" fill="none" stroke="#F5EDFF" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="cell c0" fill="url(#hbody)" d="M70 166 A96 96 0 0 1 166 70 V166 Z"/>
+            <rect class="cell c1" fill="url(#hbody)" x="186" y="70" width="96" height="96"/>
+            <path class="cell c2" fill="url(#hbody)" d="M302 70 A96 96 0 0 1 398 166 H302 Z"/>
+            <rect class="cell c3" fill="url(#hbody)" x="302" y="186" width="96" height="96"/>
+            <rect class="cell c4" fill="url(#hbody)" x="186" y="302" width="96" height="96"/>
+            <path class="cell c5" fill="url(#hbody)" d="M70 302 A96 96 0 0 0 166 398 V302 Z"/>
+            <rect class="cell c6" fill="url(#hbody)" x="70" y="186" width="96" height="96"/>
+            <rect class="cell tail" x="326" y="326" width="96" height="96" fill="url(#htail)"/>
           </svg>
         </div>
 
