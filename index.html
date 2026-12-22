@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Querithm — Offline SQL IDE for SQL Server, PostgreSQL &amp; MySQL</title>
-  <meta name="description" content="Download Querithm, a free offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL, Oracle, SQLite &amp; DuckDB on Windows, macOS, and Linux.">
-  <meta name="keywords" content="Querithm, SQL IDE, offline SQL IDE, desktop SQL client, SQL Server IDE, PostgreSQL IDE, MySQL client, MariaDB client, Oracle Database IDE, SQLite client, DuckDB IDE, T-SQL autocomplete, visual execution plan, database IDE">
+  <meta name="description" content="Free, offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL, Oracle, CockroachDB, TiDB, ClickHouse, SQLite &amp; DuckDB on Windows, macOS, and Linux.">
+  <meta name="keywords" content="Querithm, SQL IDE, offline SQL IDE, desktop SQL client, SQL Server IDE, PostgreSQL IDE, MySQL client, MariaDB client, Oracle Database IDE, CockroachDB client, TiDB client, ClickHouse client, SQLite client, DuckDB IDE, T-SQL autocomplete, visual execution plan, database IDE">
   <meta name="author" content="Querithm">
   <meta name="application-name" content="Querithm">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -20,7 +20,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Querithm">
-  <meta property="og:title" content="Querithm — Offline SQL IDE for SQL Server, PostgreSQL, MySQL, Oracle, SQLite &amp; DuckDB">
+  <meta property="og:title" content="Querithm — Offline SQL IDE for SQL Server, PostgreSQL, MySQL, Oracle, ClickHouse &amp; more">
   <meta property="og:description" content="Free offline-first desktop SQL IDE with AST autocomplete, 1M-row Apache Arrow grid, visual execution plans, and OS keyring security for Windows, macOS &amp; Linux.">
   <meta property="og:url" content="https://querithm.app/">
   <meta property="og:image" content="https://querithm.app/og-image.png">
@@ -30,7 +30,7 @@
   <meta property="og:image:alt" content="Querithm — Offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL, Oracle, SQLite and DuckDB">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Querithm — Offline SQL IDE for SQL Server, PostgreSQL &amp; MySQL">
-  <meta name="twitter:description" content="Free offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL, Oracle, SQLite &amp; DuckDB with AST autocomplete and 1M-row Arrow grids.">
+  <meta name="twitter:description" content="Free offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL, Oracle, CockroachDB, TiDB, ClickHouse, SQLite &amp; DuckDB, with AST autocomplete and 1M-row Arrow grids.">
   <meta name="twitter:image" content="https://querithm.app/og-image.png">
   <meta name="twitter:image:alt" content="Querithm — Offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL, Oracle, SQLite and DuckDB">
   <link rel="stylesheet" href="style.css">
@@ -45,7 +45,7 @@
         "url": "https://querithm.app/",
         "name": "Querithm",
         "alternateName": "Querithm SQL IDE",
-        "description": "Free, offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database, SQLite, and DuckDB.",
+        "description": "Free, offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database, CockroachDB, TiDB, ClickHouse, SQLite, and DuckDB.",
         "inLanguage": "en",
         "publisher": {
           "@id": "https://querithm.app/#organization"
@@ -73,7 +73,7 @@
         "@id": "https://querithm.app/#webpage",
         "url": "https://querithm.app/",
         "name": "Querithm — Offline SQL IDE for SQL Server, PostgreSQL & MySQL",
-        "description": "Download Querithm, a free offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL, Oracle, SQLite & DuckDB on Windows, macOS, and Linux.",
+        "description": "Free, offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL, Oracle, CockroachDB, TiDB, ClickHouse, SQLite & DuckDB on Windows, macOS, and Linux.",
         "isPartOf": {
           "@id": "https://querithm.app/#website"
         },
@@ -93,7 +93,7 @@
         "@id": "https://querithm.app/#software",
         "name": "Querithm",
         "alternateName": "Querithm SQL IDE",
-        "description": "Free, offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database, SQLite, and DuckDB with AST autocomplete, 1M-row Apache Arrow grids, visual execution plans, schema and data compare, Activity Monitor, SQL Server Trace, and PostgreSQL step debugger.",
+        "description": "Free, offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database, CockroachDB, TiDB, ClickHouse, SQLite, and DuckDB with AST autocomplete, 1M-row Apache Arrow grids, visual execution plans, schema and data compare, Activity Monitor, SQL Server Trace, and PostgreSQL step debugger.",
         "url": "https://querithm.app/",
         "downloadUrl": "https://querithm.app/#platforms",
         "installUrl": "https://querithm.app/#platforms",
@@ -120,8 +120,8 @@
           "@id": "https://querithm.app/#organization"
         },
         "featureList": [
-          "Six database engines: SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database, SQLite, and DuckDB",
-          "Two-tier AST SQL autocomplete for T-SQL, PostgreSQL, MySQL, Oracle SQL & PL/SQL, SQLite, and DuckDB",
+          "Nine database engines: SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database, CockroachDB, TiDB, ClickHouse, SQLite, and DuckDB",
+          "Two-tier AST SQL autocomplete for T-SQL, PostgreSQL, MySQL, Oracle SQL & PL/SQL, CockroachDB, TiDB, ClickHouse SQL, SQLite, and DuckDB",
           "Streaming 1M-row Apache Arrow grid with inline editing, charts, notebooks, and CSV / JSON / XLSX import and export",
           "Visual execution plans with missing-index suggestions, schema and data compare, Activity Monitor, SQL Server Trace, and PostgreSQL step debugger",
           "Production and destructive-statement safety guards with Dev, Staging, and Prod connection groups",
@@ -137,7 +137,7 @@
             "name": "What databases does Querithm support?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Querithm supports six database engines in one native workspace: Microsoft SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database (over TCPS by default), SQLite, and DuckDB, with direct TLS and SSH tunnel connections plus local file and in-memory tabs."
+              "text": "Querithm supports nine database engines in one native workspace: Microsoft SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database (over TCPS by default), CockroachDB, TiDB (version 8.5 and later), ClickHouse (over HTTPS), SQLite, and DuckDB, with direct TLS and SSH tunnel connections plus local file and in-memory tabs. On macOS, CockroachDB, TiDB and ClickHouse do not work through an SSH tunnel. ClickHouse results cannot be edited in the grid, because ClickHouse has no transactions."
             }
           },
           {
@@ -264,7 +264,7 @@
       </div>
 
       <p class="tagline">
-        A modern, offline-first desktop SQL IDE for <strong>SQL Server</strong>, <strong>PostgreSQL</strong>, <strong>MySQL / MariaDB</strong>, <strong>Oracle Database</strong>, <strong>SQLite</strong> and <strong>DuckDB</strong>.<br>
+        A modern, offline-first desktop SQL IDE for <strong>SQL Server</strong>, <strong>PostgreSQL</strong>, <strong>MySQL / MariaDB</strong>, <strong>Oracle Database</strong>, <strong>CockroachDB</strong>, <strong>TiDB</strong>, <strong>ClickHouse</strong>, <strong>SQLite</strong> and <strong>DuckDB</strong>.<br>
         Instant AST autocomplete, 1M-row Apache Arrow grids, visual execution plans, and credentials kept strictly in your OS keyring.
       </p>
 
@@ -273,6 +273,9 @@
         <li>PostgreSQL</li>
         <li>MySQL / MariaDB</li>
         <li>Oracle Database</li>
+        <li>CockroachDB</li>
+        <li>TiDB</li>
+        <li>ClickHouse</li>
         <li>SQLite</li>
         <li>DuckDB</li>
       </ul>
@@ -351,18 +354,18 @@
     <section id="features" class="features-wrap" aria-label="Features and supported engines">
       <div class="section-head">
         <h2>Built for daily database work</h2>
-        <p>One fast native workspace across six engines, with zero telemetry and full offline support.</p>
+        <p>One fast native workspace across nine engines, with zero telemetry and full offline support.</p>
       </div>
 
       <div class="feature-grid">
         <article class="feature-card">
-          <h3>Six database engines</h3>
-          <p>SQL Server, PostgreSQL, MySQL / MariaDB and Oracle Database (TCPS by default) over direct TLS or SSH tunnels, plus local SQLite and DuckDB files (read-only until you allow writes) or in-memory tabs.</p>
+          <h3>Nine database engines</h3>
+          <p>SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database (TCPS by default), CockroachDB, TiDB and ClickHouse over direct TLS or SSH tunnels, plus local SQLite and DuckDB files (read-only until you allow writes) or in-memory tabs.</p>
         </article>
 
         <article class="feature-card">
           <h3>Two-tier AST autocomplete</h3>
-          <p>Dialect-aware Monaco editor for T-SQL, PostgreSQL, MySQL, Oracle SQL &amp; PL/SQL, SQLite and DuckDB. Frequency-ranked suggestions, CTE &amp; temp-table columns, parameter hints, Find usages and Rename.</p>
+          <p>Dialect-aware Monaco editor for T-SQL, PostgreSQL, MySQL, Oracle SQL &amp; PL/SQL, CockroachDB, TiDB, ClickHouse, SQLite and DuckDB. Frequency-ranked suggestions, CTE &amp; temp-table columns, parameter hints, Find usages and Rename.</p>
         </article>
 
         <article class="feature-card">
@@ -652,7 +655,7 @@ Get-FileHash .\Querithm-windows-x64-setup.exe   # Windows PowerShell</code></pre
       <div class="accordion-grid">
         <details>
           <summary>What databases does Querithm support?</summary>
-          <p>Querithm supports six database engines in one native workspace: Microsoft SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database (over TCPS by default), SQLite, and DuckDB, with direct TLS and SSH tunnel connections plus local file and in-memory tabs.</p>
+          <p>Querithm supports nine database engines in one native workspace: Microsoft SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database (over TCPS by default), CockroachDB, TiDB (version 8.5 and later), ClickHouse (over HTTPS), SQLite, and DuckDB, with direct TLS and SSH tunnel connections plus local file and in-memory tabs. On macOS, CockroachDB, TiDB and ClickHouse do not work through an SSH tunnel. ClickHouse results cannot be edited in the grid, because ClickHouse has no transactions.</p>
         </details>
         <details>
           <summary>Is Querithm free and offline-first?</summary>
