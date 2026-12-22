@@ -5,11 +5,11 @@
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.55 "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
-.wrap { width: min(1200px, 100% - clamp(32px, 8vw, 112px)); margin-inline: auto; }
+.wrap { width: min(max(1680px, 80vw), 100% - clamp(32px, 7vw, 128px)); margin-inline: auto; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 h1, h2 { font-weight: 600; letter-spacing: -.022em; text-wrap: balance; }
-h1 { font-size: clamp(38px, 5vw, 60px); line-height: 1.04; }
+h1 { font-size: clamp(38px, 4.6vw, 72px); line-height: 1.04; }
 h2 { font-size: clamp(27px, 2.7vw, 34px); line-height: 1.14; }
 h3 { font-size: 19px; font-weight: 600; }
 a { color: var(--blue); text-underline-offset: 3px; text-decoration-thickness: 1px; }
@@ -112,6 +112,16 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12
 footer p { display: flex; align-items: center; gap: 10px; }
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; } footer a { color: var(--ink); }
 
+/* Wide screens: the hero's steps stand beside the recording, so it uses the width and still fits the height. */
+@media (min-width: 1200px) {
+  .wide { display: grid; grid-template-columns: minmax(230px, 1fr) minmax(0, 4.4fr); gap: clamp(32px, 3vw, 56px); align-items: stretch; }
+  .wide .screen { order: 1; align-self: start; }
+  .wide figcaption { flex-direction: column; margin-top: 0; }
+  .wide .steps { flex: none; width: 100%; grid-auto-flow: row; grid-auto-columns: auto; gap: 22px; }
+  .wide .tools { margin: 0 0 0 -9px; }
+  .hero { padding-top: 26px; } .pitch { margin: 16px 0 22px; }
+}
+@media (min-width: 1360px) { .engines li { flex-direction: row; gap: 9px; padding: 10px 8px; } .engines svg { width: 26px; height: 26px; } .engines { margin-bottom: 24px; } }
 @media (max-width: 1080px) { .engines ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } .engines li { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 11px 14px; font-size: 16px; } }
 @media (max-width: 900px) {
   .pitch, .task, .head, dl, .warn, .faq { grid-template-columns: minmax(0, 1fr); }

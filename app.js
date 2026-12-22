@@ -155,7 +155,7 @@ for (const demo of document.querySelectorAll(".demo")) {
     const go = () => { video.currentTime = s.at + 0.02; wants = true; seen = true; sync(); };
     if (video.readyState) go(); else { video.addEventListener("loadedmetadata", go, { once: true }); video.preload = "auto"; video.load(); }
   }; });
-  new IntersectionObserver(([e]) => { if (document.fullscreenElement) return; seen = e.intersectionRatio >= 0.35; sync(); }, { threshold: [0, 0.35] }).observe(screen);
+  new IntersectionObserver(([e]) => { if (document.fullscreenElement) return; seen = e.intersectionRatio >= 0.25; sync(); }, { threshold: [0, 0.25] }).observe(screen);
   label(); draw();
 }
 
