@@ -31,6 +31,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* the sticky header is 60px: a menu link must not hide the heading */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -227,6 +228,7 @@ footer {
   color: var(--text-secondary);
   font-size: 14px;
   font-weight: 500;
+  white-space: nowrap;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
@@ -663,6 +665,32 @@ a.disabled {
   color: var(--text-secondary);
   font-size: 13.5px;
   line-height: 1.55;
+}
+
+/* Open source cards: the links line up at the bottom of each card */
+.link-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.link-card p {
+  margin-bottom: 12px;
+}
+
+.card-link {
+  padding: 3px 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.card-link:first-of-type {
+  margin-top: auto;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ==========================================================================
@@ -1302,6 +1330,16 @@ footer p {
   min-height: 80vh;
   text-align: center;
   gap: 14px;
+}
+
+@media (max-width: 960px) {
+  .top-nav {
+    gap: 2px;
+  }
+
+  .nav-item {
+    padding: 6px 7px;
+  }
 }
 
 @media (max-width: 820px) {

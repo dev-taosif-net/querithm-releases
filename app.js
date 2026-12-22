@@ -157,8 +157,13 @@ function render(releases) {
     assetLinks.forEach(disableLink);
     disableLink(el("primary"));
     el("primary-alt").hidden = true;
+    disableLink(el("whats-new"));
     return;
   }
+
+  const whatsNew = el("whats-new");
+  whatsNew.href = `https://github.com/${REPO}/releases/tag/${encodeURIComponent(latest.tag)}`;
+  whatsNew.textContent = `What’s new in ${latest.tag.replace(/^v/, "")}`;
 
   // A link with data-tag looks in that release; every other link in the latest one.
   const releaseOf = (a) => (a.dataset.tag ? releases.find((r) => !r.draft && r.tag === a.dataset.tag) : latest);
