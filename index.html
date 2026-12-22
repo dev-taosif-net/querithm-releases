@@ -613,6 +613,12 @@ sudo dnf install ./Querithm-linux-x64.rpm   # Fedora / RHEL</code></pre>
 shasum -a 256 Querithm-*                 # macOS
 Get-FileHash .\Querithm-windows-x64-setup.exe   # Windows PowerShell</code></pre>
         </details>
+        <details id="code-signing">
+          <summary>Code signing policy</summary>
+          <p>The Windows installers are not signed yet. We plan to use free code signing provided by <a href="https://about.signpath.io" rel="noopener noreferrer">SignPath.io</a>, with a certificate by <a href="https://signpath.org" rel="noopener noreferrer">SignPath Foundation</a>. In-app updates are signed today: the app installs only packages signed with Querithm’s own key.</p>
+          <p>This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. The one automatic connection is the update check on GitHub, which you can turn off in Settings.</p>
+          <p>The <a href="https://github.com/dev-taosif-net/querithm/blob/main/docs/code-signing.md" rel="noopener noreferrer">full code signing policy</a> lists what is signed, how, and who approves a release.</p>
+        </details>
       </div>
     </section>
 
@@ -702,6 +708,8 @@ Get-FileHash .\Querithm-windows-x64-setup.exe   # Windows PowerShell</code></pre
       <a href="https://github.com/dev-taosif-net/querithm-releases/releases/latest/download/SHA256SUMS.txt" rel="noopener noreferrer">SHA-256 Checksums</a>
       <span aria-hidden="true">·</span>
       <a href="https://github.com/dev-taosif-net/querithm/blob/main/LICENSE" rel="noopener noreferrer">GPL-3.0 License</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/dev-taosif-net/querithm/blob/main/docs/code-signing.md" rel="noopener noreferrer">Code signing policy</a>
       <span aria-hidden="true">·</span>
       <a href="https://github.com/dev-taosif-net/querithm/blob/main/SECURITY.md" rel="noopener noreferrer">Security</a>
       <span aria-hidden="true">·</span>
