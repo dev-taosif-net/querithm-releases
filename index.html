@@ -112,7 +112,7 @@
           "availability": "https://schema.org/InStock"
         },
         "image": "https://querithm.app/og-image.png",
-        "screenshot": "https://querithm.app/og-image.png",
+        "screenshot": "https://querithm.app/img/query.webp",
         "author": {
           "@id": "https://querithm.app/#organization"
         },
@@ -289,6 +289,11 @@
 
       <p id="notice" class="notice" hidden></p>
       <p id="stats" class="stats" hidden><strong id="stats-total"></strong> downloads</p>
+
+      <figure class="demo">
+        <img id="demo" src="img/demo-still.webp" width="1400" height="875" alt="Querithm: a query typed with autocomplete, its results in the grid, the same results as a bar chart, and an ER diagram of the tables">
+        <button type="button" id="demo-toggle" class="demo-toggle" hidden>Pause</button>
+      </figure>
     </section>
 
     <!-- PLATFORM DOWNLOADS (IMMEDIATELY ACCESSIBLE, SPACIOUS 3-COLUMN GRID) -->
@@ -394,119 +399,33 @@
     <section id="preview" class="preview-section" aria-labelledby="preview-heading">
       <div class="section-head">
         <h2 id="preview-heading">Inside the Querithm SQL workspace</h2>
-        <p>Dialect-aware SQL editing, streaming 1M-row Apache Arrow grids, visual execution plans, and step debugging in one desktop window.</p>
+        <p>Screenshots of the app on a small demo database. The data in them is made up.</p>
       </div>
       <div class="preview-shell">
         <div class="window-frame">
           <div class="window-bar">
-            <div class="traffic-lights" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
             <div class="segmented-tabs" role="tablist" aria-label="Workspace view">
-              <button type="button" id="tab-query" class="seg-btn active" role="tab" aria-selected="true" aria-controls="pane-query" data-tab="query">Query &amp; 1M-Row Grid</button>
-              <button type="button" id="tab-plan" class="seg-btn" role="tab" aria-selected="false" aria-controls="pane-plan" data-tab="plan">Execution Plan</button>
-              <button type="button" id="tab-debug" class="seg-btn" role="tab" aria-selected="false" aria-controls="pane-debug" data-tab="debug">Debugger &amp; Diff</button>
-            </div>
-            <div class="conn-indicator">
-              <span class="conn-dot"></span>
-              <span>prd-sql-01 · SalesDB</span>
+              <button type="button" id="tab-query" class="seg-btn active" role="tab" aria-selected="true" aria-controls="pane-query" data-tab="query">Query &amp; results</button>
+              <button type="button" id="tab-complete" class="seg-btn" role="tab" aria-selected="false" aria-controls="pane-complete" data-tab="complete">Autocomplete</button>
+              <button type="button" id="tab-chart" class="seg-btn" role="tab" aria-selected="false" aria-controls="pane-chart" data-tab="chart">Chart</button>
+              <button type="button" id="tab-diagram" class="seg-btn" role="tab" aria-selected="false" aria-controls="pane-diagram" data-tab="diagram">ER diagram</button>
             </div>
           </div>
 
-          <!-- View 1: Query & Grid -->
           <div id="pane-query" class="window-body active" role="tabpanel" aria-labelledby="tab-query" data-pane="query">
-            <div class="editor-area">
-              <div class="code-line"><span class="ln">1</span><span class="kw">WITH</span> <span class="id">RegionalSales</span> <span class="kw">AS</span> (</div>
-              <div class="code-line"><span class="ln">2</span>  <span class="kw">SELECT</span> <span class="id">o.CustomerId</span>, <span class="fn">SUM</span>(<span class="id">o.TotalAmount</span>) <span class="kw">AS</span> <span class="id">AnnualSpend</span>, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> <span class="id">OrderCount</span></div>
-              <div class="code-line"><span class="ln">3</span>  <span class="kw">FROM</span> <span class="id">dbo.Orders</span> <span class="id">o</span> <span class="kw">WHERE</span> <span class="id">o.OrderDate</span> &gt;= <span class="str">'2026-01-01'</span> <span class="kw">GROUP BY</span> <span class="id">o.CustomerId</span></div>
-              <div class="code-line"><span class="ln">4</span>)</div>
-              <div class="code-line active-line"><span class="ln">5</span><span class="kw">SELECT</span> <span class="id">r.CustomerId</span>, <span class="id">r.AnnualSpend</span>, <span class="id">r.</span><span class="caret"></span> <span class="kw">FROM</span> <span class="id">RegionalSales</span> <span class="id">r</span> <span class="kw">ORDER BY</span> <span class="id">r.AnnualSpend</span> <span class="kw">DESC</span>;</div>
-
-              <div class="ac-popover" aria-hidden="true">
-                <div class="ac-row ac-active">
-                  <span class="ac-badge">column</span>
-                  <span class="ac-name">OrderCount</span>
-                  <span class="ac-meta">int · RegionalSales CTE</span>
-                </div>
-                <div class="ac-row">
-                  <span class="ac-badge">column</span>
-                  <span class="ac-name">AnnualSpend</span>
-                  <span class="ac-meta">decimal(19,4) · RegionalSales CTE</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="grid-area">
-              <div class="grid-bar">
-                <span>Results · Apache Arrow Stream</span>
-                <span class="grid-pill">1,000,000 rows · 229 ms</span>
-              </div>
-              <div class="grid-rows">
-                <div class="g-row g-head">
-                  <span>#</span><span>CustomerId</span><span>Region</span><span>OrderCount</span><span>AnnualSpend</span><span>Status</span>
-                </div>
-                <div class="g-row">
-                  <span class="g-idx">1</span><span>CUST-09481</span><span>North America</span><span>1,420</span><span class="g-num">$284,910.00</span><span><span class="status-chip">Verified</span></span>
-                </div>
-                <div class="g-row">
-                  <span class="g-idx">2</span><span>CUST-03192</span><span>Europe West</span><span>980</span><span class="g-num">$192,400.50</span><span><span class="status-chip">Verified</span></span>
-                </div>
-                <div class="g-row g-stream">
-                  <span class="g-idx">3</span><span>CUST-07740</span><span>Asia Pacific</span><span>845</span><span class="g-num">$164,120.75</span><span><span class="status-chip chip-live">Streaming</span></span>
-                </div>
-              </div>
-            </div>
+            <img class="shot" src="img/query.webp" width="1920" height="1200" loading="lazy" alt="A query with joins in the editor, its 72 result rows in the grid, and the tables in the object explorer">
           </div>
 
-          <!-- View 2: Execution Plan -->
-          <div id="pane-plan" class="window-body" role="tabpanel" aria-labelledby="tab-plan" data-pane="plan" hidden>
-            <div class="plan-view">
-              <div class="plan-cards">
-                <div class="p-node">
-                  <span class="p-tag tag-emerald">8% Cost</span>
-                  <strong>Index Seek</strong>
-                  <span class="p-sub">IX_Orders_OrderDate · 1.2 ms</span>
-                  <div class="p-track"><span class="p-fill w-8"></span></div>
-                </div>
-                <div class="p-edge" aria-hidden="true"></div>
-                <div class="p-node p-node-warn">
-                  <span class="p-tag tag-amber">68% Cost</span>
-                  <strong>Hash Match Aggregate</strong>
-                  <span class="p-sub">Group By CustomerId · 142 ms</span>
-                  <div class="p-track"><span class="p-fill w-68"></span></div>
-                </div>
-                <div class="p-edge" aria-hidden="true"></div>
-                <div class="p-node">
-                  <span class="p-tag tag-blue">24% Cost</span>
-                  <strong>Sort (Top N)</strong>
-                  <span class="p-sub">AnnualSpend DESC · 31 ms</span>
-                  <div class="p-track"><span class="p-fill w-24"></span></div>
-                </div>
-              </div>
-              <div class="plan-hint">
-                <span class="hint-label">Missing Index Suggestion</span>
-                <code>CREATE INDEX IX_Orders_OrderDate_Inc ON dbo.Orders (OrderDate) INCLUDE (CustomerId, TotalAmount);</code>
-              </div>
-            </div>
+          <div id="pane-complete" class="window-body" role="tabpanel" aria-labelledby="tab-complete" data-pane="complete" hidden>
+            <img class="shot" src="img/autocomplete.webp" width="1920" height="1200" loading="lazy" alt="The autocomplete list with the columns of the orders table, their types and keys">
           </div>
 
-          <!-- View 3: Step Debugger & Diff -->
-          <div id="pane-debug" class="window-body" role="tabpanel" aria-labelledby="tab-debug" data-pane="debug" hidden>
-            <div class="debug-view">
-              <div class="editor-area">
-                <div class="code-line"><span class="ln">14</span><span class="kw">CREATE OR ALTER PROCEDURE</span> <span class="id">dbo.usp_SettleInvoice</span> (<span class="id">@InvoiceId</span> <span class="kw">bigint</span>) <span class="kw">AS</span></div>
-                <div class="code-line"><span class="ln">15</span><span class="kw">BEGIN</span></div>
-                <div class="code-line bp-active"><span class="ln">16</span>  <span class="kw">DECLARE</span> <span class="id">@Balance</span> <span class="kw">decimal</span>(19,4) = <span class="fn">dbo.fn_GetBalance</span>(<span class="id">@InvoiceId</span>);</div>
-                <div class="code-line"><span class="ln">17</span>  <span class="kw">IF</span> <span class="id">@Balance</span> &gt; 0 <span class="kw">COMMIT TRANSACTION</span>;</div>
-                <div class="code-line"><span class="ln">18</span><span class="kw">END</span>;</div>
-              </div>
-              <div class="debug-bar">
-                <div class="d-metric"><span>Breakpoint</span><strong>Line 16 · Paused</strong></div>
-                <div class="d-metric"><span>@InvoiceId</span><strong>904812</strong></div>
-                <div class="d-metric"><span>@Balance</span><strong>1,420.5000</strong></div>
-                <div class="d-metric"><span>Environment Guard</span><strong>PROD Write Protected</strong></div>
-              </div>
-            </div>
+          <div id="pane-chart" class="window-body" role="tabpanel" aria-labelledby="tab-chart" data-pane="chart" hidden>
+            <img class="shot" src="img/chart.webp" width="1920" height="1200" loading="lazy" alt="A bar chart of revenue by month, drawn from a query result">
+          </div>
+
+          <div id="pane-diagram" class="window-body" role="tabpanel" aria-labelledby="tab-diagram" data-pane="diagram" hidden>
+            <img class="shot" src="img/diagram.webp" width="1920" height="1200" loading="lazy" alt="An ER diagram of six tables with their columns, keys and relations">
           </div>
         </div>
       </div>

@@ -214,8 +214,6 @@ function initWorkspaceTabs() {
   const panes = Array.from(document.querySelectorAll(".window-body[data-pane]"));
   if (!tabs.length || !panes.length) return;
 
-  let timer = null;
-
   function activate(tabKey) {
     tabs.forEach((btn) => {
       const active = btn.dataset.tab === tabKey;
@@ -230,26 +228,29 @@ function initWorkspaceTabs() {
   }
 
   tabs.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
-      activate(btn.dataset.tab);
-    });
+    btn.addEventListener("click", () => activate(btn.dataset.tab));
   });
+}
 
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    let idx = 0;
-    timer = setInterval(() => {
-      idx = (idx + 1) % tabs.length;
-      activate(tabs[idx].dataset.tab);
-    }, 5000);
+// The page starts with a still picture. The animation plays by itself unless the visitor asked for less motion.
+function initDemo() {
+  const img = el("demo");
+  const toggle = el("demo-toggle");
+  if (!img || !toggle) return;
+
+  function play(on) {
+    img.src = on ? "img/demo.gif" : "img/demo-still.webp";
+    toggle.textContent = on ? "Pause" : "Play the demo";
   }
+
+  toggle.addEventListener("click", () => play(toggle.textContent !== "Pause"));
+  play(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  toggle.hidden = false;
 }
 
 async function main() {
   initWorkspaceTabs();
+  initDemo();
 
   const os = detectPlatform();
   if (os) {
