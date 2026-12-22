@@ -38,7 +38,7 @@ Installed copies of Querithm update themselves: they read `latest.json` from the
 (`releases/latest/download/latest.json`) and show an **Update** button when a newer version exists. The update
 packages are the installers above, plus `Querithm-macos-*.app.tar.gz` for macOS. Each has a `.sig` file, the minisign
 signature the app checks before installing. Pre-releases have no effect on installed apps because they never become
-"latest". Download counts on the page include these in-app updates.
+"latest".
 
 The current line started again at 0.1.0 with a new signing key. Builds from the earlier line (0.1.0–0.2.0) do not
 update to it: uninstall them and install the new version from the page.
@@ -52,7 +52,14 @@ pre-releases and do not replace the "latest" links.
 
 ## The page
 
-`index.html`, `style.css`, `app.js`, `robots.txt`, `sitemap.xml`, `site.webmanifest` and `404.html` are served by GitHub Pages from the root of `main`. The page is static and needs
-no build step. It reads version, file sizes and download counts from the public GitHub API. If the API is unreachable or
-rate-limited, the numbers are hidden and the download links still work. The page loads nothing from third parties, sets
-no cookies and runs no analytics.
+`index.html`, `style.css`, `app.js`, `media/`, `fonts/`, `robots.txt`, `sitemap.xml`, `site.webmanifest` and `404.html` are
+served by GitHub Pages from the root of `main`. The page is static and needs no build step. It reads the newest version, its
+date and the file sizes from the public GitHub API. If the API is unreachable or rate-limited, the values written in
+`index.html` stay and the download links still work. The page loads nothing else from third parties, sets no cookies and runs
+no analytics. After changing `style.css` or `app.js`, raise the `?v=` number in `index.html` and `404.html`.
+
+`media/` holds recordings of the real app on made-up data. `fonts/` holds Schibsted Grotesk and Cascadia Mono, both under the
+SIL Open Font License (texts beside them).
+
+At a release, update the version, date and sizes written in `index.html` (also `softwareVersion` in its structured data) and
+`lastmod` in `sitemap.xml`: search engines and visitors without scripts read those.

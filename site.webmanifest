@@ -1,11 +1,11 @@
 {
-  "name": "Querithm — Offline Desktop SQL IDE",
+  "name": "Querithm",
   "short_name": "Querithm",
-  "description": "Free, offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database, CockroachDB, TiDB, ClickHouse, SQLite and DuckDB on Windows, macOS and Linux.",
+  "description": "Free, open-source SQL client for SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database, CockroachDB, TiDB, ClickHouse, SQLite and DuckDB on Windows, macOS and Linux.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f8fafc",
-  "theme_color": "#f8fafc",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "icon.png",

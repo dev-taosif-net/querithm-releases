@@ -1,640 +1,409 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="no-referrer">
-  <title>Querithm — Offline SQL IDE for SQL Server, PostgreSQL &amp; MySQL</title>
-  <meta name="description" content="Free, offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL, Oracle, CockroachDB, TiDB, ClickHouse, SQLite &amp; DuckDB on Windows, macOS, and Linux.">
-  <meta name="keywords" content="Querithm, SQL IDE, offline SQL IDE, desktop SQL client, SQL Server IDE, PostgreSQL IDE, MySQL client, MariaDB client, Oracle Database IDE, CockroachDB client, TiDB client, ClickHouse client, SQLite client, DuckDB IDE, T-SQL autocomplete, visual execution plan, database IDE">
-  <meta name="author" content="Querithm">
-  <meta name="application-name" content="Querithm">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <link rel="canonical" href="https://querithm.app/">
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.png">
-  <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#f8fafc">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Querithm">
-  <meta property="og:title" content="Querithm — Offline SQL IDE for SQL Server, PostgreSQL, MySQL, Oracle, ClickHouse &amp; more">
-  <meta property="og:description" content="Free offline-first desktop SQL IDE with AST autocomplete, 1M-row Apache Arrow grid, visual execution plans, and OS keyring security for Windows, macOS &amp; Linux.">
-  <meta property="og:url" content="https://querithm.app/">
-  <meta property="og:image" content="https://querithm.app/og-image.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Querithm — Offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL, Oracle, CockroachDB, TiDB, ClickHouse, SQLite and DuckDB">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Querithm — Offline SQL IDE for SQL Server, PostgreSQL &amp; MySQL">
-  <meta name="twitter:description" content="Free offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL, Oracle, CockroachDB, TiDB, ClickHouse, SQLite &amp; DuckDB, with AST autocomplete and 1M-row Arrow grids.">
-  <meta name="twitter:image" content="https://querithm.app/og-image.png">
-  <meta name="twitter:image:alt" content="Querithm — Offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL, Oracle, CockroachDB, TiDB, ClickHouse, SQLite and DuckDB">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
-  <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; manifest-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Querithm: Free SQL Client for SQL Server, PostgreSQL &amp; MySQL</title>
+<meta name="description" content="Free, open-source SQL client for SQL Server, PostgreSQL, MySQL, Oracle, SQLite and more. Works offline on Windows, macOS and Linux. No account needed.">
+<link rel="canonical" href="https://querithm.app/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Querithm">
+<meta name="application-name" content="Querithm">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Querithm">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://querithm.app/">
+<meta property="og:title" content="Querithm: Free SQL Client for SQL Server, PostgreSQL &amp; MySQL">
+<meta property="og:description" content="Free, open-source SQL client for SQL Server, PostgreSQL, MySQL, Oracle, SQLite and more. Works offline on Windows, macOS and Linux. No account needed.">
+<meta property="og:image" content="https://querithm.app/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Querithm, a free SQL client, showing a query with JOIN suggestions, and the databases it works with">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" as="image" href="media/tour.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts/schibsted-grotesk-latin-wght.woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://querithm.app/#website",
-        "url": "https://querithm.app/",
-        "name": "Querithm",
-        "alternateName": "Querithm SQL IDE",
-        "description": "Free, offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database, CockroachDB, TiDB, ClickHouse, SQLite, and DuckDB.",
-        "inLanguage": "en",
-        "publisher": {
-          "@id": "https://querithm.app/#organization"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://querithm.app/#organization",
-        "name": "Querithm",
-        "url": "https://querithm.app/",
-        "email": "dev.taosif.net@gmail.com",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://querithm.app/icon.png",
-          "width": 512,
-          "height": 512
-        },
-        "sameAs": [
-          "https://github.com/dev-taosif-net/querithm",
-          "https://github.com/dev-taosif-net/querithm-releases"
-        ]
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://querithm.app/#webpage",
-        "url": "https://querithm.app/",
-        "name": "Querithm — Offline SQL IDE for SQL Server, PostgreSQL & MySQL",
-        "description": "Free, offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL, Oracle, CockroachDB, TiDB, ClickHouse, SQLite & DuckDB on Windows, macOS, and Linux.",
-        "isPartOf": {
-          "@id": "https://querithm.app/#website"
-        },
-        "about": {
-          "@id": "https://querithm.app/#software"
-        },
-        "primaryImageOfPage": {
-          "@type": "ImageObject",
-          "url": "https://querithm.app/og-image.png",
-          "width": 1200,
-          "height": 630
-        },
-        "inLanguage": "en"
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://querithm.app/#software",
-        "name": "Querithm",
-        "alternateName": "Querithm SQL IDE",
-        "description": "Free, offline-first desktop SQL IDE for SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database, CockroachDB, TiDB, ClickHouse, SQLite, and DuckDB with AST autocomplete, 1M-row Apache Arrow grids, visual execution plans, schema and data compare, Activity Monitor, SQL Server Trace, and PostgreSQL step debugger.",
-        "url": "https://querithm.app/",
-        "downloadUrl": "https://querithm.app/#platforms",
-        "installUrl": "https://querithm.app/#platforms",
-        "releaseNotes": "https://github.com/dev-taosif-net/querithm-releases/releases",
-        "applicationCategory": "DeveloperApplication",
-        "applicationSubCategory": "Database Management & SQL IDE",
-        "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
-        "processorRequirements": "x86-64, Apple Silicon (ARM64)",
-        "softwareVersion": "0.1.10",
-        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
-        "isAccessibleForFree": true,
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
-        },
-        "image": "https://querithm.app/og-image.png",
-        "screenshot": "https://querithm.app/img/query.webp",
-        "author": {
-          "@id": "https://querithm.app/#organization"
-        },
-        "publisher": {
-          "@id": "https://querithm.app/#organization"
-        },
-        "featureList": [
-          "Nine database engines: SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database, CockroachDB, TiDB, ClickHouse, SQLite, and DuckDB",
-          "Two-tier AST SQL autocomplete for T-SQL, PostgreSQL, MySQL, Oracle SQL & PL/SQL, CockroachDB, TiDB, ClickHouse SQL, SQLite, and DuckDB",
-          "Streaming 1M-row Apache Arrow grid with inline editing, charts, notebooks, and CSV / JSON / XLSX import and export",
-          "Visual execution plans with missing-index suggestions, schema and data compare, Activity Monitor, SQL Server Trace, and PostgreSQL step debugger",
-          "Production and destructive-statement safety guards with Dev, Staging, and Prod connection groups",
-          "Offline-first desktop architecture with zero telemetry and OS keyring credential storage"
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://querithm.app/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What databases does Querithm support?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Querithm supports nine database engines in one native workspace: Microsoft SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database (over TCPS by default), CockroachDB, TiDB (version 8.5 and later), ClickHouse (over HTTPS), SQLite, and DuckDB, with direct TLS and SSH tunnel connections plus local file and in-memory tabs. On macOS, CockroachDB, TiDB and ClickHouse do not work through an SSH tunnel. ClickHouse results cannot be edited in the grid, because ClickHouse has no transactions."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is Querithm free and offline-first?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Querithm is free to download under the GNU GPL-3.0 license, requires no account, collects zero telemetry, and runs fully offline. Fonts, the Monaco SQL editor, the Apache Arrow grid, and the execution plan renderer are all bundled locally."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is Querithm open source?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The source code is public on GitHub under the GNU GPL-3.0 license. You can read it, build it yourself, report bugs in GitHub Issues and send changes as pull requests."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which operating systems does Querithm run on?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Querithm runs natively on Windows 10 and 11 (64-bit .exe installer and .msi package), macOS (Apple Silicon and Intel .dmg), and Linux x86-64 (AppImage, Debian/Ubuntu .deb, and Fedora/RHEL .rpm). On macOS, Oracle Database connections require Apple Silicon."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does Querithm protect database passwords and production environments?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Database passwords and SSH keys are stored strictly in your operating system keyring and never leave your machine. Connection groups let you color-code Dev, Staging, and Prod servers with engine-enforced production and destructive-statement guards."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How fast is Querithm on large SQL files and million-row results?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "On benchmarked SQL Server 2022 and PostgreSQL 16 workloads (600 tables, 400 stored procedures, a 12,023-line procedure, and a 1M-row query), Querithm achieves 5.9 ms p95 typing latency, 37.4 ms p95 AST autocomplete, 229 ms to paint the first Apache Arrow batch, and 1.25 s cold start."
-            }
-          }
-        ]
-      }
-    ]
+   "@type": "WebSite",
+   "@id": "https://querithm.app/#website",
+   "url": "https://querithm.app/",
+   "name": "Querithm",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://querithm.app/#organization"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://querithm.app/#organization",
+   "name": "Querithm",
+   "url": "https://querithm.app/",
+   "email": "dev.taosif.net@gmail.com",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://querithm.app/icon.png",
+    "width": 512,
+    "height": 512
+   },
+   "sameAs": [
+    "https://github.com/dev-taosif-net/querithm",
+    "https://github.com/dev-taosif-net/querithm-releases"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://querithm.app/#webpage",
+   "url": "https://querithm.app/",
+   "name": "Querithm: Free SQL Client for SQL Server, PostgreSQL & MySQL",
+   "description": "Free, open-source SQL client for SQL Server, PostgreSQL, MySQL, Oracle, SQLite and more. Works offline on Windows, macOS and Linux. No account needed.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://querithm.app/#website"
+   },
+   "about": {
+    "@id": "https://querithm.app/#software"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://querithm.app/og-image.png",
+    "width": 1200,
+    "height": 630
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://querithm.app/#software",
+   "name": "Querithm",
+   "description": "Free, open-source SQL client for SQL Server, PostgreSQL, MySQL, Oracle, SQLite and more. Works offline on Windows, macOS and Linux. No account needed.",
+   "url": "https://querithm.app/",
+   "downloadUrl": "https://querithm.app/#download",
+   "releaseNotes": "https://github.com/dev-taosif-net/querithm-releases/releases",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Windows, macOS, Linux",
+   "softwareVersion": "0.1.10",
+   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "image": "https://querithm.app/og-image.png",
+   "screenshot": "https://querithm.app/media/tour.webp",
+   "author": {
+    "@id": "https://querithm.app/#organization"
+   },
+   "publisher": {
+    "@id": "https://querithm.app/#organization"
+   },
+   "featureList": [
+    "SQL autocomplete that writes JOINs from foreign keys",
+    "Edit rows in the results grid and review the SQL",
+    "Estimated and actual execution plans",
+    "Compare schemas and data",
+    "Asks before a DELETE without WHERE or a TRUNCATE on Production",
+    "Charts, table diagrams and notebooks"
+   ]
+  },
+  {
+   "@type": "VideoObject",
+   "@id": "https://querithm.app/#tour",
+   "name": "Querithm in 15 seconds",
+   "description": "A query is typed with suggestions, run, shown as a chart, and the tables are drawn as a diagram.",
+   "thumbnailUrl": "https://querithm.app/media/tour.webp",
+   "contentUrl": "https://querithm.app/media/tour.mp4",
+   "uploadDate": "2026-12-22T00:00:00Z",
+   "duration": "PT15S",
+   "about": {
+    "@id": "https://querithm.app/#software"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://querithm.app/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is Querithm really free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. There is no paid edition, trial or account. The source code is public under the GNU GPL-3.0 license."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which databases does it work with?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SQL Server, PostgreSQL, MySQL, MariaDB, Oracle, CockroachDB, TiDB, ClickHouse, SQLite and DuckDB. Not every feature is there for every database. The table above shows which ones are."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it run on Windows, Mac and Linux?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. There are installers for 64-bit Windows, for Macs with Apple Silicon or Intel, and for 64-bit x86 Linux as an AppImage, .deb or .rpm."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it send my data anywhere?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It connects to your databases, to SSH servers you set up, and to Microsoft Entra ID if you choose that sign-in. It also checks GitHub for updates and downloads them. You can turn the check off in Settings."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use it without internet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, as long as you can reach your database. The editor, fonts, grid and plan viewer are all inside the app."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Something is broken or missing. Where do I say so?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open an issue on GitHub, or write to dev.taosif.net@gmail.com."
+     }
+    }
+   ]
   }
-  </script>
+ ]
+}
+</script>
 </head>
 <body>
-  <!-- Clean, Smooth Animated Light Background -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="aura aura-1"></div>
-    <div class="aura aura-2"></div>
-    <div class="aura aura-3"></div>
-    <div class="grid-plane"></div>
-    <div class="beam beam-1"></div>
-    <div class="beam beam-2"></div>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
 
-  <header class="header-wrap">
-    <nav class="top" aria-label="Main navigation">
-      <a class="brand" href="./">
-        <svg class="nav-logo" viewBox="62 62 368 368" width="30" height="30" aria-hidden="true">
-          <defs>
-            <linearGradient id="nbody" gradientUnits="userSpaceOnUse" x1="70" y1="70" x2="400" y2="400">
-              <stop offset="0" stop-color="#38BDF8"/>
-              <stop offset="0.55" stop-color="#2F6FED"/>
-              <stop offset="1" stop-color="#1D4ED8"/>
-            </linearGradient>
-            <linearGradient id="ntail" gradientUnits="userSpaceOnUse" x1="326" y1="326" x2="422" y2="422">
-              <stop offset="0" stop-color="#67E8F9"/>
-              <stop offset="1" stop-color="#06B6D4"/>
-            </linearGradient>
-          </defs>
-          <path fill="url(#nbody)" d="M70 166 A96 96 0 0 1 166 70 V166 Z M186 70 H282 V166 H186 Z M302 70 A96 96 0 0 1 398 166 H302 Z M302 186 H398 V282 H302 Z M186 302 H282 V398 H186 Z M70 302 A96 96 0 0 0 166 398 V302 Z M70 186 H166 V282 H70 Z"/>
-          <rect class="nav-tail" x="326" y="326" width="96" height="96" fill="url(#ntail)"/>
-        </svg>
-        <span class="brand-name">Querithm</span>
-      </a>
+<header class="wrap top">
+  <a class="brand" href="#" aria-label="Querithm home"><img src="icon.svg" width="30" height="30" alt="">Querithm</a>
+  <nav aria-label="Main">
+    <a href="#demos">See it work</a>
+    <a href="#databases">Databases</a>
+    <a href="#download">Download</a>
+    <a href="https://github.com/dev-taosif-net/querithm" rel="noopener noreferrer">GitHub</a>
+  </nav>
+</header>
 
-      <div class="top-nav">
-        <a class="nav-item" href="#platforms">Downloads</a>
-        <a class="nav-item" href="#features">Features</a>
-        <a class="nav-item" href="#preview">Workspace</a>
-        <a class="nav-item" href="#benchmarks">Benchmarks</a>
-        <a class="nav-item" href="#install">First launch</a>
-        <a class="nav-item" href="#open-source">Open source</a>
-        <a class="nav-item" href="#faq">FAQ</a>
-        <a class="nav-item" href="mailto:dev.taosif.net@gmail.com">Contact</a>
+<main id="main">
+  <section class="wrap hero">
+    <h1>One SQL editor for your databases</h1>
+    <div class="pitch">
+      <p>Querithm is a free, open-source SQL client for Windows, macOS and Linux. Write queries, edit rows and read execution plans, offline and without an account.</p>
+      <div class="get">
+        <a id="get" class="btn" href="#download">Download</a>
+        <p><span id="get-meta">Version 0.1.10 for Windows, macOS and Linux</span><br><a href="#download">All downloads</a></p>
       </div>
-    </nav>
-  </header>
+    </div>
 
-  <main>
-    <!-- BALANCED, SPACIOUS HERO -->
-    <section class="hero">
-      <div class="hero-brand-row">
-        <div class="logo-stage">
-          <div class="logo-halo" aria-hidden="true"></div>
-          <svg class="hero-icon" viewBox="62 62 368 368" width="76" height="76" role="img" aria-label="Querithm logo">
-            <defs>
-              <linearGradient id="hbody" gradientUnits="userSpaceOnUse" x1="70" y1="70" x2="400" y2="400">
-                <stop offset="0" stop-color="#38BDF8"/>
-                <stop offset="0.55" stop-color="#2F6FED"/>
-                <stop offset="1" stop-color="#1D4ED8"/>
-              </linearGradient>
-              <linearGradient id="htail" gradientUnits="userSpaceOnUse" x1="326" y1="326" x2="422" y2="422">
-                <stop offset="0" stop-color="#67E8F9"/>
-                <stop offset="1" stop-color="#06B6D4"/>
-              </linearGradient>
-            </defs>
-            <path class="cell c0" fill="url(#hbody)" d="M70 166 A96 96 0 0 1 166 70 V166 Z"/>
-            <rect class="cell c1" fill="url(#hbody)" x="186" y="70" width="96" height="96"/>
-            <path class="cell c2" fill="url(#hbody)" d="M302 70 A96 96 0 0 1 398 166 H302 Z"/>
-            <rect class="cell c3" fill="url(#hbody)" x="302" y="186" width="96" height="96"/>
-            <rect class="cell c4" fill="url(#hbody)" x="186" y="302" width="96" height="96"/>
-            <path class="cell c5" fill="url(#hbody)" d="M70 302 A96 96 0 0 0 166 398 V302 Z"/>
-            <rect class="cell c6" fill="url(#hbody)" x="70" y="186" width="96" height="96"/>
-            <rect class="cell tail" x="326" y="326" width="96" height="96" fill="url(#htail)"/>
-          </svg>
-        </div>
-
-        <h1>Querithm</h1>
-      </div>
-
-      <p class="tagline">
-        A modern, offline-first desktop SQL IDE for <strong>SQL Server</strong>, <strong>PostgreSQL</strong>, <strong>MySQL / MariaDB</strong>, <strong>Oracle Database</strong>, <strong>CockroachDB</strong>, <strong>TiDB</strong>, <strong>ClickHouse</strong>, <strong>SQLite</strong> and <strong>DuckDB</strong>.<br>
-        Instant AST autocomplete, 1M-row Apache Arrow grids, visual execution plans, and credentials kept strictly in your OS keyring.
-      </p>
-
-      <ul class="engine-pills" aria-label="Supported database engines">
-        <li>SQL Server</li>
-        <li>PostgreSQL</li>
-        <li>MySQL / MariaDB</li>
-        <li>Oracle Database</li>
-        <li>CockroachDB</li>
-        <li>TiDB</li>
-        <li>ClickHouse</li>
-        <li>SQLite</li>
-        <li>DuckDB</li>
+    <div class="engines">
+      <p id="works">Works with</p>
+      <ul aria-labelledby="works">
+        <li><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 6v12c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5V6" fill="#b8231f"/><path d="M4 10.4c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5M4 14.6c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5" fill="none" stroke="#ffb4ae"/><ellipse cx="12" cy="6" rx="8" ry="3.5" fill="#e04a42"/><ellipse cx="12" cy="6" rx="5" ry="1.8" fill="#f37a72"/></svg>SQL Server</li>
+        <li><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z" fill="#336791"/><path d="M8 9h8M8 12h6M8 15h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>PostgreSQL</li>
+        <li><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="7" rx="1.6" fill="#00758f"/><rect x="3.5" y="13.5" width="17" height="7" rx="1.6" fill="#f29111"/><circle cx="7.2" cy="7" r="1.1" fill="#fff"/><circle cx="7.2" cy="17" r="1.1" fill="#fff"/><path d="M11 7h6M11 17h6" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>MySQL, MariaDB</li>
+        <li><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5" fill="#6b5bd2"/><path d="M7 8h4M7 12h10M13 16h4M11 8v4M13 12v4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>Oracle</li>
+        <li><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="#8e44ad"/><path d="M12 7.5L7.5 15.5h9z" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="7.5" r="1.7" fill="#fff"/><circle cx="7.5" cy="15.5" r="1.7" fill="#fff"/><circle cx="16.5" cy="15.5" r="1.7" fill="#fff"/></svg>CockroachDB</li>
+        <li><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="#b83280"/><circle cx="8" cy="8.5" r="1.8" fill="#fff"/><circle cx="16" cy="8.5" r="1.8" fill="#fff"/><circle cx="12" cy="15.5" r="1.8" fill="#fff"/><path d="M8 8.5h8M8 8.5l4 7M16 8.5l-4 7" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>TiDB</li>
+        <li><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5" fill="#d0a600"/><path d="M8 7v10M11 7v10M14 7v10M17 10v4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>ClickHouse</li>
+        <li><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M5 2.5h9.5L19 7v14.5H5z" fill="#5c8fc7"/><path d="M14.5 2.5V7H19" fill="#9cc0e6" stroke="#fff" stroke-linejoin="round"/><path d="M8.5 12.2v4.6c0 .9 1.6 1.6 3.5 1.6s3.5-.7 3.5-1.6v-4.6" fill="none" stroke="#fff" stroke-width="1.2"/><ellipse cx="12" cy="12.2" rx="3.5" ry="1.5" fill="none" stroke="#fff" stroke-width="1.2"/></svg>SQLite</li>
+        <li><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="#c99400"/><path d="M8.5 16.5v-5M12 16.5v-9M15.5 16.5v-3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>DuckDB</li>
       </ul>
+    </div>
 
-      <div class="cta">
-        <a id="primary" class="btn-primary" href="#platforms">Download</a>
-        <p id="primary-meta" class="meta">Windows, macOS and Linux</p>
-        <p id="primary-alt" class="meta" hidden></p>
-        <p class="meta"><a id="whats-new" href="https://github.com/dev-taosif-net/querithm-releases/releases/latest" rel="noopener noreferrer">What’s new in the latest version</a> · <a href="https://github.com/dev-taosif-net/querithm-releases/releases" rel="noopener noreferrer">All versions</a> · <a href="https://github.com/dev-taosif-net/querithm" rel="noopener noreferrer">Source code</a></p>
+    <figure class="demo wide" data-demo="tour" data-name="tour">
+      <div class="screen">
+        <video poster="media/tour.webp" width="1920" height="1200" muted loop playsinline preload="metadata" aria-label="Recording of Querithm: a query is typed with suggestions, run, shown as a chart, and the tables are drawn as a diagram"><source src="media/tour.mp4" type="video/mp4"></video>
       </div>
+      <figcaption>
+        <ol class="steps">
+          <li data-t="0"><button type="button"><b>Write</b><span>Pick a JOIN from the list. The ON part is already filled in.</span></button></li>
+          <li data-t="5.98"><button type="button"><b>Run</b><span>Rows appear under the query. Sort, filter, copy or export them.</span></button></li>
+          <li data-t="8.6"><button type="button"><b>Chart</b><span>Turn the same result into a chart with one click.</span></button></li>
+          <li data-t="11.62"><button type="button"><b>Diagram</b><span>See how the tables connect, drawn from their keys.</span></button></li>
+        </ol>
+      </figcaption>
+    </figure>
+  </section>
 
-      <p id="notice" class="notice" hidden></p>
-      <p id="stats" class="stats" hidden><strong id="stats-total"></strong> downloads</p>
-
-      <figure class="demo">
-        <img id="demo" src="img/demo-still.webp" width="1400" height="875" alt="Querithm: a query typed with autocomplete, its results in the grid, the same results as a bar chart, and an ER diagram of the tables">
-        <button type="button" id="demo-toggle" class="demo-toggle" hidden>Pause</button>
+  <div id="demos">
+    <section class="wrap task">
+      <div class="say">
+        <h2>Name the columns. It writes the JOIN.</h2>
+        <p>Start with what you want to see. The SQL autocomplete finds the table, adds FROM, and joins the next table through your foreign keys.</p>
+      </div>
+      <figure class="demo" data-demo="suggest" data-name="JOIN demo">
+        <div class="screen"><video poster="media/suggest.webp" width="1440" height="480" muted loop playsinline preload="none" aria-label="Recording: typing two column names makes Querithm add the FROM and LEFT JOIN, then the query is formatted"><source src="media/suggest.mp4" type="video/mp4"></video></div>
+        <figcaption><ol class="steps">
+          <li data-t="0"><button type="button">Type a column</button></li>
+          <li data-t="4.2"><button type="button">Add a second table</button></li>
+          <li data-t="8.61"><button type="button">Format it</button></li>
+        </ol></figcaption>
       </figure>
     </section>
 
-    <!-- PLATFORM DOWNLOADS (IMMEDIATELY ACCESSIBLE, SPACIOUS 3-COLUMN GRID) -->
-    <section id="platforms" class="platforms-wrap" aria-labelledby="platforms-heading">
-      <h2 id="platforms-heading" class="platforms-heading">Download Querithm for Windows, macOS &amp; Linux</h2>
-      <div class="platforms">
-        <article class="card" data-os="windows">
-          <div class="card-top">
-            <div class="os-badge os-win" aria-hidden="true">
-              <svg class="os-svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z"/></svg>
-            </div>
-            <div>
-              <h3>Windows</h3>
-              <p class="req">Windows 10 or 11, 64-bit</p>
-            </div>
-          </div>
-          <ul>
-            <li><a data-asset="Querithm-windows-x64-setup.exe" href="https://github.com/dev-taosif-net/querithm-releases/releases/latest/download/Querithm-windows-x64-setup.exe">Installer (.exe)</a><span class="size"></span></li>
-            <li><a data-asset="Querithm-windows-x64.msi" href="https://github.com/dev-taosif-net/querithm-releases/releases/latest/download/Querithm-windows-x64.msi">MSI package</a><span class="size"></span></li>
-          </ul>
-          <p class="count" hidden></p>
-        </article>
-
-        <article class="card" data-os="macos">
-          <div class="card-top">
-            <div class="os-badge os-mac" aria-hidden="true">
-              <svg class="os-svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.86-.99 2.98 1.08.08 2.14-.54 2.81-1.35"/></svg>
-            </div>
-            <div>
-              <h3>macOS</h3>
-              <p class="req">Apple Silicon and Intel</p>
-            </div>
-          </div>
-          <ul>
-            <li><a data-asset="Querithm-macos-arm64.dmg" href="https://github.com/dev-taosif-net/querithm-releases/releases/latest/download/Querithm-macos-arm64.dmg">Apple Silicon (M1 and later)</a><span class="size"></span></li>
-            <li><a data-asset="Querithm-macos-x64.dmg" href="https://github.com/dev-taosif-net/querithm-releases/releases/latest/download/Querithm-macos-x64.dmg">Intel</a><span class="size"></span></li>
-          </ul>
-          <p class="card-note">Oracle Database requires Apple Silicon on macOS.</p>
-          <p class="count" hidden></p>
-        </article>
-
-        <article class="card" data-os="linux">
-          <div class="card-top">
-            <div class="os-badge os-linux" aria-hidden="true">
-              <svg class="os-svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2C9.24 2 7 4.24 7 7c0 1.65.79 3.11 2.02 4.03C7.17 12.44 6 14.84 6 17.5 6 20 8.5 22 12 22s6-2 6-4.5c0-2.66-1.17-5.06-3.02-6.47C16.21 10.11 17 8.65 17 7c0-2.76-2.24-5-5-5zm-1.5 4.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm3 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM12 10c1.1 0 2 .45 2 1s-.9 1-2 1-2-.45-2-1 .9-1 2-1zm0 4c2.21 0 4 1.57 4 3.5S14.21 21 12 21s-4-1.57-4-3.5S9.79 14 12 14z"/></svg>
-            </div>
-            <div>
-              <h3>Linux</h3>
-              <p class="req">x86-64, WebKitGTK 4.1</p>
-            </div>
-          </div>
-          <ul>
-            <li><a data-asset="Querithm-linux-x64.AppImage" href="https://github.com/dev-taosif-net/querithm-releases/releases/latest/download/Querithm-linux-x64.AppImage">AppImage</a><span class="size"></span></li>
-            <li><a data-asset="Querithm-linux-x64.deb" href="https://github.com/dev-taosif-net/querithm-releases/releases/latest/download/Querithm-linux-x64.deb">Debian / Ubuntu (.deb)</a><span class="size"></span></li>
-            <li><a data-asset="Querithm-linux-x64.rpm" href="https://github.com/dev-taosif-net/querithm-releases/releases/latest/download/Querithm-linux-x64.rpm">Fedora / RHEL (.rpm)</a><span class="size"></span></li>
-          </ul>
-          <p class="count" hidden></p>
-        </article>
+    <section class="wrap task">
+      <div class="say">
+        <h2>A DELETE with no WHERE stops and asks first.</h2>
+        <p>Mark a connection as Production and it is shown in red. There, a DELETE without WHERE or a TRUNCATE waits until you confirm it.</p>
       </div>
+      <figure class="demo" data-demo="guard" data-name="Production demo">
+        <div class="screen"><video poster="media/guard.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Recording: DELETE FROM payments is run on a Production connection, and Querithm stops it with a red confirmation dialog"><source src="media/guard.mp4" type="video/mp4"></video></div>
+        <figcaption><ol class="steps">
+          <li data-t="0"><button type="button">Run it by mistake</button></li>
+          <li data-t="2.93"><button type="button">It stops and says why</button></li>
+          <li data-t="6.75"><button type="button">Cancel: nothing ran</button></li>
+        </ol></figcaption>
+      </figure>
     </section>
 
-    <!-- FEATURES & SUPPORTED ENGINES -->
-    <section id="features" class="features-wrap" aria-label="Features and supported engines">
-      <div class="section-head">
-        <h2>Built for daily database work</h2>
-        <p>One fast native workspace across nine engines, with zero telemetry and full offline support.</p>
+    <section class="wrap task">
+      <div class="say">
+        <h2>Edit rows like a spreadsheet.</h2>
+        <p>Changed cells are marked, and nothing is saved until you press Apply. Then all of them are written in one transaction. On Production you review the SQL first.</p>
       </div>
-
-      <div class="feature-grid">
-        <article class="feature-card">
-          <h3>Nine database engines</h3>
-          <p>SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database (TCPS by default), CockroachDB, TiDB and ClickHouse over direct TLS or SSH tunnels, plus local SQLite and DuckDB files (read-only until you allow writes) or in-memory tabs.</p>
-        </article>
-
-        <article class="feature-card">
-          <h3>Two-tier AST autocomplete</h3>
-          <p>Dialect-aware Monaco editor for T-SQL, PostgreSQL, MySQL, Oracle SQL &amp; PL/SQL, CockroachDB, TiDB, ClickHouse, SQLite and DuckDB. Frequency-ranked suggestions, CTE &amp; temp-table columns, parameter hints, Find usages and Rename.</p>
-        </article>
-
-        <article class="feature-card">
-          <h3>1M-row grid &amp; notebooks</h3>
-          <p>Streaming Apache Arrow grid with inline editing, tabbed, stacked or side-by-side result sets, CSV / JSON / XLSX import &amp; export, charts, cell viewer and <code>.sqlbook</code> notebooks.</p>
-        </article>
-
-        <article class="feature-card">
-          <h3>Plans, compare &amp; monitoring</h3>
-          <p>Visual execution plans (estimated on every engine; actual on SQL Server, PostgreSQL, DuckDB and Oracle), schema &amp; data compare, Activity Monitor, SQL Server Trace and PostgreSQL step debugger.</p>
-        </article>
-
-        <article class="feature-card">
-          <h3>Production safety &amp; groups</h3>
-          <p>Organize servers into connection groups with color-coded Dev / Staging / Prod environments. Engine-enforced production &amp; destructive-statement guards keep mistakes out of Prod.</p>
-        </article>
-
-        <article class="feature-card">
-          <h3>Offline-first &amp; private</h3>
-          <p>Fonts, editor, grid and plan renderer are bundled. Passwords and SSH keys stay in your OS keyring, and signed in-app updates keep Querithm current (optional in Settings).</p>
-        </article>
-      </div>
+      <figure class="demo" data-demo="edit" data-name="editing demo">
+        <div class="screen"><video poster="media/edit.webp" width="1840" height="1150" muted loop playsinline preload="none" aria-label="Recording: three cities are changed in the results grid, the changed cells are marked, and Apply writes all three rows"><source src="media/edit.mp4" type="video/mp4"></video></div>
+        <figcaption><ol class="steps">
+          <li data-t="0"><button type="button">Type in the cells</button></li>
+          <li data-t="5.33"><button type="button">See what changed</button></li>
+          <li data-t="7.62"><button type="button">Apply them together</button></li>
+        </ol></figcaption>
+      </figure>
     </section>
-
-    <!-- SPACIOUS FULL-WIDTH WORKSPACE PREVIEW -->
-    <section id="preview" class="preview-section" aria-labelledby="preview-heading">
-      <div class="section-head">
-        <h2 id="preview-heading">Inside the Querithm SQL workspace</h2>
-        <p>Screenshots of the app on a small demo database. The data in them is made up.</p>
+    <section class="wrap task">
+      <div class="say">
+        <h2>See where the plan guessed wrong.</h2>
+        <p>Every step of the execution plan shows the rows the database expected and the rows it got. Here DuckDB expected 200,000 orders and read 467,600.</p>
       </div>
-      <div class="preview-shell">
-        <div class="window-frame">
-          <div class="window-bar">
-            <div class="segmented-tabs" role="tablist" aria-label="Workspace view">
-              <button type="button" id="tab-query" class="seg-btn active" role="tab" aria-selected="true" aria-controls="pane-query" data-tab="query">Query &amp; results</button>
-              <button type="button" id="tab-complete" class="seg-btn" role="tab" aria-selected="false" aria-controls="pane-complete" data-tab="complete">Autocomplete</button>
-              <button type="button" id="tab-chart" class="seg-btn" role="tab" aria-selected="false" aria-controls="pane-chart" data-tab="chart">Chart</button>
-              <button type="button" id="tab-diagram" class="seg-btn" role="tab" aria-selected="false" aria-controls="pane-diagram" data-tab="diagram">ER diagram</button>
-            </div>
-          </div>
-
-          <div id="pane-query" class="window-body active" role="tabpanel" aria-labelledby="tab-query" data-pane="query">
-            <img class="shot" src="img/query.webp" width="1920" height="1200" loading="lazy" alt="A query with joins in the editor, its 72 result rows in the grid, and the tables in the object explorer">
-          </div>
-
-          <div id="pane-complete" class="window-body" role="tabpanel" aria-labelledby="tab-complete" data-pane="complete" hidden>
-            <img class="shot" src="img/autocomplete.webp" width="1920" height="1200" loading="lazy" alt="The autocomplete list with the columns of the orders table, their types and keys">
-          </div>
-
-          <div id="pane-chart" class="window-body" role="tabpanel" aria-labelledby="tab-chart" data-pane="chart" hidden>
-            <img class="shot" src="img/chart.webp" width="1920" height="1200" loading="lazy" alt="A bar chart of revenue by month, drawn from a query result">
-          </div>
-
-          <div id="pane-diagram" class="window-body" role="tabpanel" aria-labelledby="tab-diagram" data-pane="diagram" hidden>
-            <img class="shot" src="img/diagram.webp" width="1920" height="1200" loading="lazy" alt="An ER diagram of six tables with their columns, keys and relations">
-          </div>
-        </div>
-      </div>
+      <figure class="plan"><img src="media/plan.webp" width="1540" height="760" loading="lazy" alt="Close-up of an execution plan. The scan of orders and the hash join both show Actual 467.6K and Est 200.0K rows."></figure>
     </section>
+    <p class="wrap note">Everything shown here is Querithm 0.1.10 itself. The recordings use a small SQLite database and the plan comes from DuckDB. All the data is made up.</p>
+  </div>
 
-    <!-- MEASURED BENCHMARKS (SPACIOUS 3x2 GRID) -->
-    <section id="benchmarks" class="bench-wrap" aria-label="Measured performance benchmarks">
-      <div class="section-head">
-        <h2>Measured performance</h2>
-        <p>Verified on SQL Server 2022 &amp; PostgreSQL 16 (600 tables, 400 procedures, 12,023-line proc, 1M-row query).</p>
+  <section id="databases" class="wrap matrix">
+    <div class="head">
+      <h2>What works on each database</h2>
+      <p>Databases differ, so the features do too. When one is missing, Querithm keeps the button in place and tells you why.</p>
+    </div>
+    <p class="note hint">Swipe the table sideways to see every feature.</p>
+    <div class="grid">
+      <div class="scroll" tabindex="0" role="region" aria-label="Features by database">
+        <table>
+          <thead><tr><th scope="col">database</th><th scope="col">edit rows</th><th scope="col">import files</th><th scope="col">compare schemas</th><th scope="col">compare data</th><th scope="col">estimated plan</th><th scope="col">actual plan</th><th scope="col">activity monitor</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SQL Server</th><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">PostgreSQL</th><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">MySQL, MariaDB</th><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">Oracle</th><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">CockroachDB</th><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">TiDB</th><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">ClickHouse</th><td><i class="none"></i><span class="sr">No</span></td><td><i class="none"></i><span class="sr">No</span></td><td><i class="none"></i><span class="sr">No</span></td><td><i class="none"></i><span class="sr">No</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="none"></i><span class="sr">No</span></td><td><i class="cell"></i><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">SQLite</th><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="none"></i><span class="sr">No</span></td><td><i class="none"></i><span class="sr">No</span></td></tr>
+            <tr><th scope="row">DuckDB</th><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="none"></i><span class="sr">No</span></td><td><i class="none"></i><span class="sr">No</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="cell"></i><span class="sr">Yes</span></td><td><i class="none"></i><span class="sr">No</span></td></tr>
+          </tbody>
+        </table>
       </div>
+      <p class="status"><span><i class="cell"></i> works</span><span><i class="none"></i> not available</span></p>
+    </div>
+    <ul class="limits">
+      <li>SQL Server also has a live trace. PostgreSQL has a step debugger, if the pldebugger extension is on your server.</li>
+      <li>Needs Oracle 19c, TiDB 8.5, or for actual plans MySQL 8.0.18, or later.</li>
+      <li>SQLite and DuckDB files are read-only until you allow writes.</li>
+      <li>On a Mac, Oracle needs Apple Silicon.</li>
+    </ul>
+  </section>
 
-      <div class="bench-grid">
-        <div class="bench-card">
-          <div class="bench-row">
-            <span class="bench-val">5.9<small> ms</small></span>
-            <span class="bench-gate">target ≤ 16 ms</span>
-          </div>
-          <p class="bench-title">Typing latency (p95) in 12k-line procedure</p>
-          <div class="bench-bar"><span class="bench-fill b-sky"></span></div>
-        </div>
+  <section id="features" class="wrap more">
+    <div class="head">
+      <h2>Also in the app</h2>
+      <p>Nothing here is an add-on or a paid tier. It all comes with the download.</p>
+    </div>
+    <dl>
+      <div><dt>Charts and diagrams</dt><dd>Bar, line, area, scatter, donut and histogram. Save a diagram as SVG or PNG.</dd></div>
+      <div><dt>Notebooks</dt><dd>Keep queries and notes together in one file, with their results if you want.</dd></div>
+      <div><dt>Large results</dt><dd>Rows appear as they arrive, up to the row limit you set.</dd></div>
+      <div><dt>SSH tunnels</dt><dd>Reach servers behind a jump host. On a Mac, not yet for ClickHouse, TiDB or CockroachDB.</dd></div>
+      <div><dt>Files in and out</dt><dd>Import CSV, JSON and Excel files. Export results.</dd></div>
+      <div><dt>Your passwords</dt><dd>Kept in the keyring of your operating system, never in a Querithm file.</dd></div>
+    </dl>
+  </section>
 
-        <div class="bench-card">
-          <div class="bench-row">
-            <span class="bench-val">37.4<small> ms</small></span>
-            <span class="bench-gate">target ≤ 150 ms</span>
-          </div>
-          <p class="bench-title">Tier-2 ScriptDom AST completion (p95)</p>
-          <div class="bench-bar"><span class="bench-fill b-indigo"></span></div>
-        </div>
-
-        <div class="bench-card">
-          <div class="bench-row">
-            <span class="bench-val">229<small> ms</small></span>
-            <span class="bench-gate">target ≤ 300 ms</span>
-          </div>
-          <p class="bench-title">1M-row query: first Arrow batch painted</p>
-          <div class="bench-bar"><span class="bench-fill b-emerald"></span></div>
-        </div>
-
-        <div class="bench-card">
-          <div class="bench-row">
-            <span class="bench-val">1.25<small> s</small></span>
-            <span class="bench-gate">target ≤ 1.50 s</span>
-          </div>
-          <p class="bench-title">Cold start to interactive editor</p>
-          <div class="bench-bar"><span class="bench-fill b-blue"></span></div>
-        </div>
-
-        <div class="bench-card">
-          <div class="bench-row">
-            <span class="bench-val">54.6<small> ms</small></span>
-            <span class="bench-gate">target ≤ 100 ms</span>
-          </div>
-          <p class="bench-title">Full AST diagnostics on 12k-line procedure</p>
-          <div class="bench-bar"><span class="bench-fill b-violet"></span></div>
-        </div>
-
-        <div class="bench-card">
-          <div class="bench-row">
-            <span class="bench-val">1.9<small> ms</small></span>
-            <span class="bench-gate">1 roundtrip</span>
-          </div>
-          <p class="bench-title">SQL Server live database switch overhead</p>
-          <div class="bench-bar"><span class="bench-fill b-teal"></span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FIRST LAUNCH & VERIFICATION -->
-    <section id="install" class="install">
-      <div class="section-head">
-        <h2>First launch &amp; verification</h2>
-        <p>The installers are not code-signed yet, so your OS will ask you to confirm once.</p>
-      </div>
-
-      <div class="accordion-grid">
-        <details data-os="windows">
-          <summary>Windows: “Windows protected your PC”</summary>
-          <p>Click <b>More info</b>, then <b>Run anyway</b>.</p>
-        </details>
-        <details data-os="macos">
-          <summary>macOS: “Querithm can’t be opened”</summary>
-          <ol>
-            <li>Open the .dmg and drag Querithm to Applications.</li>
-            <li>Open Querithm once and close the warning.</li>
-            <li>Go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li>
-          </ol>
-          <p>If macOS says the app “is damaged”, run this in Terminal, then open it again:</p>
-          <pre><code>xattr -dr com.apple.quarantine /Applications/Querithm.app</code></pre>
-        </details>
-        <details data-os="linux">
-          <summary>Linux: AppImage and packages</summary>
-          <pre><code>chmod +x Querithm-linux-x64.AppImage
+  <section id="download" class="wrap download">
+    <div class="head">
+      <h2 id="platforms">Download Querithm <span id="version">0.1.10</span> for Windows, macOS and Linux</h2>
+      <p><span id="released">Released on 22 December 2026.</span> <a id="whats-new" href="https://github.com/dev-taosif-net/querithm-releases/releases/latest">What’s new</a>. Free for personal and commercial use under GPL-3.0. No account needed.</p>
+    </div>
+    <div class="os">
+      <section data-os="windows"><h3>Windows</h3><p>Windows 10 or 11, 64-bit</p><ul>
+        <li><a data-asset="Querithm-windows-x64-setup.exe" href="https://github.com/dev-taosif-net/querithm-releases/releases/latest/download/Querithm-windows-x64-setup.exe">Installer (.exe)</a><span class="size">34.5 MB</span></li>
+        <li><a data-asset="Querithm-windows-x64.msi" href="https://github.com/dev-taosif-net/querithm-releases/releases/latest/download/Querithm-windows-x64.msi">MSI package</a><span class="size">48.4 MB</span></li></ul></section>
+      <section data-os="macos"><h3>macOS</h3><p>Apple Silicon or Intel</p><ul>
+        <li><a data-asset="Querithm-macos-arm64.dmg" href="https://github.com/dev-taosif-net/querithm-releases/releases/latest/download/Querithm-macos-arm64.dmg">Apple Silicon (.dmg)</a><span class="size">51.9 MB</span></li>
+        <li><a data-asset="Querithm-macos-x64.dmg" href="https://github.com/dev-taosif-net/querithm-releases/releases/latest/download/Querithm-macos-x64.dmg">Intel (.dmg)</a><span class="size">55.0 MB</span></li></ul></section>
+      <section data-os="linux"><h3>Linux</h3><p>64-bit x86, WebKitGTK 4.1</p><ul>
+        <li><a data-asset="Querithm-linux-x64.AppImage" href="https://github.com/dev-taosif-net/querithm-releases/releases/latest/download/Querithm-linux-x64.AppImage">AppImage</a><span class="size">142.9 MB</span></li>
+        <li><a data-asset="Querithm-linux-x64.deb" href="https://github.com/dev-taosif-net/querithm-releases/releases/latest/download/Querithm-linux-x64.deb">Debian, Ubuntu (.deb)</a><span class="size">68.6 MB</span></li>
+        <li><a data-asset="Querithm-linux-x64.rpm" href="https://github.com/dev-taosif-net/querithm-releases/releases/latest/download/Querithm-linux-x64.rpm">Fedora, RHEL (.rpm)</a><span class="size">68.6 MB</span></li></ul></section>
+    </div>
+    <div class="warn">
+      <h3 id="install">Your computer will warn you the first time</h3>
+      <div>
+        <p>The installers are not code-signed yet, so Windows and macOS do not know the publisher. You only have to confirm once.</p>
+        <details data-os="windows"><summary>Windows: “Windows protected your PC”</summary><p>Choose <b>More info</b>, then <b>Run anyway</b>.</p></details>
+        <details data-os="macos"><summary>macOS: “Querithm can’t be opened”</summary><p>Drag Querithm to Applications, open it once and close the warning. Then go to <b>System Settings</b>, <b>Privacy &amp; Security</b>, and choose <b>Open Anyway</b>.</p><p>If macOS says the app “is damaged”, run this in Terminal and open it again:</p><pre>xattr -dr com.apple.quarantine /Applications/Querithm.app</pre></details>
+        <details data-os="linux"><summary>Linux: how to install each file</summary><pre>chmod +x Querithm-linux-x64.AppImage
 ./Querithm-linux-x64.AppImage
 
-sudo apt install ./Querithm-linux-x64.deb   # Debian / Ubuntu
-sudo dnf install ./Querithm-linux-x64.rpm   # Fedora / RHEL</code></pre>
-        </details>
-        <details>
-          <summary>Verify your download (SHA-256)</summary>
-          <p>Every release has a <a href="https://github.com/dev-taosif-net/querithm-releases/releases/latest/download/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt</a>. Compare it with:</p>
-          <pre><code>sha256sum Querithm-*                     # Linux
-shasum -a 256 Querithm-*                 # macOS
-Get-FileHash .\Querithm-windows-x64-setup.exe   # Windows PowerShell</code></pre>
-        </details>
-        <details id="code-signing">
-          <summary>Code signing policy</summary>
-          <p>The Windows installers are not signed yet. We plan to use free code signing provided by <a href="https://about.signpath.io" rel="noopener noreferrer">SignPath.io</a>, with a certificate by <a href="https://signpath.org" rel="noopener noreferrer">SignPath Foundation</a>. In-app updates are signed today: the app installs only packages signed with Querithm’s own key.</p>
-          <p>This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. The one automatic connection is the update check on GitHub, which you can turn off in Settings.</p>
-          <p>The <a href="https://github.com/dev-taosif-net/querithm/blob/main/docs/code-signing.md" rel="noopener noreferrer">full code signing policy</a> lists what is signed, how, and who approves a release.</p>
-        </details>
+sudo apt install ./Querithm-linux-x64.deb   # Debian, Ubuntu
+sudo dnf install ./Querithm-linux-x64.rpm   # Fedora, RHEL</pre></details>
+        <details><summary>Check your download (SHA-256)</summary><p>Every release has a <a href="https://github.com/dev-taosif-net/querithm-releases/releases/latest/download/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt</a>. Compare it with the result of:</p><pre>Get-FileHash .\Querithm-windows-x64-setup.exe   # Windows PowerShell
+shasum -a 256 Querithm-*                        # macOS
+sha256sum Querithm-*                            # Linux</pre></details>
+        <details id="code-signing"><summary>Code signing policy</summary><p>The Windows installers are not signed yet. We plan to use free code signing provided by <a href="https://about.signpath.io" rel="noopener noreferrer">SignPath.io</a>, with a certificate by <a href="https://signpath.org" rel="noopener noreferrer">SignPath Foundation</a>. In-app updates are signed today: the app installs only packages signed with Querithm’s own key.</p><p>This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. The one automatic connection is the update check on GitHub, which you can turn off in Settings.</p><p>The <a href="https://github.com/dev-taosif-net/querithm/blob/main/docs/code-signing.md" rel="noopener noreferrer">full code signing policy</a> lists what is signed, how, and who approves a release.</p></details>
       </div>
-    </section>
-
-    <!-- OPEN SOURCE: CODE, BUGS, CONTRIBUTING -->
-    <section id="open-source" class="features-wrap" aria-labelledby="open-source-heading">
-      <div class="section-head">
-        <h2 id="open-source-heading">Querithm is open source</h2>
-        <p>The code is public under the GNU GPL-3.0 license, and everyone can take part.</p>
-      </div>
-
-      <div class="feature-grid">
-        <article class="feature-card link-card">
-          <h3>Source code</h3>
-          <p>Read how Querithm works, or build it yourself. The README lists what you need.</p>
-          <a class="card-link" href="https://github.com/dev-taosif-net/querithm" rel="noopener noreferrer">View the code on GitHub</a>
-        </article>
-
-        <article class="feature-card link-card">
-          <h3>Bugs and ideas</h3>
-          <p>Tell us what went wrong or what is missing. This needs a free GitHub account; without one, send an email.</p>
-          <a class="card-link" href="https://github.com/dev-taosif-net/querithm/issues/new/choose" rel="noopener noreferrer">Report a bug or idea</a>
-          <a class="card-link" href="https://github.com/dev-taosif-net/querithm/issues" rel="noopener noreferrer">See open issues</a>
-        </article>
-
-        <article class="feature-card link-card">
-          <h3>Contribute</h3>
-          <p>Send a fix or a feature as a pull request. The guide explains the setup, the rules and the tests.</p>
-          <a class="card-link" href="https://github.com/dev-taosif-net/querithm/blob/main/CONTRIBUTING.md" rel="noopener noreferrer">Read the contributing guide</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- FREQUENTLY ASKED QUESTIONS -->
-    <section id="faq" class="install faq" aria-labelledby="faq-heading">
-      <div class="section-head">
-        <h2 id="faq-heading">Frequently asked questions</h2>
-        <p>Quick answers about supported databases, offline privacy, licensing, and performance.</p>
-      </div>
-
-      <div class="accordion-grid">
-        <details>
-          <summary>What databases does Querithm support?</summary>
-          <p>Querithm supports nine database engines in one native workspace: Microsoft SQL Server, PostgreSQL, MySQL / MariaDB, Oracle Database (over TCPS by default), CockroachDB, TiDB (version 8.5 and later), ClickHouse (over HTTPS), SQLite, and DuckDB, with direct TLS and SSH tunnel connections plus local file and in-memory tabs. On macOS, CockroachDB, TiDB and ClickHouse do not work through an SSH tunnel. ClickHouse results cannot be edited in the grid, because ClickHouse has no transactions.</p>
-        </details>
-        <details>
-          <summary>Is Querithm free and offline-first?</summary>
-          <p>Yes. Querithm is free to download under the GNU GPL-3.0 license, requires no account, collects zero telemetry, and runs fully offline. Fonts, the Monaco SQL editor, the Apache Arrow grid, and the execution plan renderer are all bundled locally.</p>
-        </details>
-        <details>
-          <summary>Is Querithm open source?</summary>
-          <p>Yes. The source code is public <a href="https://github.com/dev-taosif-net/querithm" rel="noopener noreferrer">on GitHub</a> under the GNU GPL-3.0 license. You can read it, build it yourself, report bugs in GitHub Issues and send changes as pull requests.</p>
-        </details>
-        <details>
-          <summary>Which operating systems does Querithm run on?</summary>
-          <p>Querithm runs natively on Windows 10 and 11 (64-bit .exe installer and .msi package), macOS (Apple Silicon and Intel .dmg), and Linux x86-64 (AppImage, Debian/Ubuntu .deb, and Fedora/RHEL .rpm). On macOS, Oracle Database connections require Apple Silicon.</p>
-        </details>
-        <details>
-          <summary>How does Querithm protect database passwords and production environments?</summary>
-          <p>Database passwords and SSH keys are stored strictly in your operating system keyring and never leave your machine. Connection groups let you color-code Dev, Staging, and Prod servers with engine-enforced production and destructive-statement guards.</p>
-        </details>
-        <details>
-          <summary>How fast is Querithm on large SQL files and million-row results?</summary>
-          <p>On benchmarked SQL Server 2022 and PostgreSQL 16 workloads (600 tables, 400 stored procedures, a 12,023-line procedure, and a 1M-row query), Querithm achieves 5.9 ms p95 typing latency, 37.4 ms p95 AST autocomplete, 229 ms to paint the first Apache Arrow batch, and 1.25 s cold start.</p>
-        </details>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="contact-card">
-      <div class="contact-text">
-        <strong>Questions, feedback, or bug reports?</strong>
-        <span>Report bugs in <a href="https://github.com/dev-taosif-net/querithm/issues" rel="noopener noreferrer">GitHub Issues</a>, or send an email.</span>
-      </div>
-      <a class="contact-btn" href="mailto:dev.taosif.net@gmail.com">
-        <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M3 4a2 2 0 0 0-2 2v1.161l8.441 4.221a1.25 1.25 0 0 0 1.118 0L19 7.162V6a2 2 0 0 0-2-2H3Z"/><path d="m19 8.839-7.77 3.885a2.75 2.75 0 0 1-2.46 0L1 8.839V14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.839Z"/></svg>
-        <span>Send Mail</span>
-      </a>
     </div>
-    <nav class="footer-links" aria-label="Release and project links">
-      <a href="https://github.com/dev-taosif-net/querithm" rel="noopener noreferrer">Source Code</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://github.com/dev-taosif-net/querithm/issues" rel="noopener noreferrer">Issues</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://github.com/dev-taosif-net/querithm-releases/releases" rel="noopener noreferrer">GitHub Releases</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://github.com/dev-taosif-net/querithm-releases/releases/latest/download/SHA256SUMS.txt" rel="noopener noreferrer">SHA-256 Checksums</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://github.com/dev-taosif-net/querithm/blob/main/LICENSE" rel="noopener noreferrer">GPL-3.0 License</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://github.com/dev-taosif-net/querithm/blob/main/docs/code-signing.md" rel="noopener noreferrer">Code signing policy</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://github.com/dev-taosif-net/querithm/blob/main/SECURITY.md" rel="noopener noreferrer">Security</a>
-      <span aria-hidden="true">·</span>
-      <a href="mailto:dev.taosif.net@gmail.com">Contact</a>
-    </nav>
-    <p>Download counts come from GitHub’s public release data. This page sets no cookies and runs no analytics.</p>
-  </footer>
+  </section>
+
+  <section id="faq" class="wrap faq">
+    <h2>Questions about Querithm</h2>
+    <div>
+      <details open><summary>Is Querithm really free?</summary><p>Yes. There is no paid edition, trial or account. The source code is public under the GNU GPL-3.0 license.</p></details>
+      <details><summary>Which databases does it work with?</summary><p>SQL Server, PostgreSQL, MySQL, MariaDB, Oracle, CockroachDB, TiDB, ClickHouse, SQLite and DuckDB. Not every feature is there for every database. The <a href="#databases">table above</a> shows which ones are.</p></details>
+      <details><summary>Does it run on Windows, Mac and Linux?</summary><p>Yes. There are installers for 64-bit Windows, for Macs with Apple Silicon or Intel, and for 64-bit x86 Linux as an AppImage, .deb or .rpm.</p></details>
+      <details><summary>Does it send my data anywhere?</summary><p>No. It connects to your databases, to SSH servers you set up, and to Microsoft Entra ID if you choose that sign-in. It also checks GitHub for updates and downloads them. You can turn the check off in Settings.</p></details>
+      <details><summary>Can I use it without internet?</summary><p>Yes, as long as you can reach your database. The editor, fonts, grid and plan viewer are all inside the app.</p></details>
+      <details><summary>Something is broken or missing. Where do I say so?</summary><p>Open an issue on <a href="https://github.com/dev-taosif-net/querithm/issues/new/choose" rel="noopener noreferrer">GitHub</a>, or write to <a href="mailto:dev.taosif.net@gmail.com">dev.taosif.net@gmail.com</a>.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p><img src="icon.svg" width="22" height="22" alt="">Querithm is open source under GPL-3.0.</p>
+  <nav aria-label="Project">
+    <a href="https://github.com/dev-taosif-net/querithm" rel="noopener noreferrer">Source code</a>
+    <a href="https://github.com/dev-taosif-net/querithm-releases/releases" rel="noopener noreferrer">Release notes</a>
+    <a href="https://github.com/dev-taosif-net/querithm/blob/main/CONTRIBUTING.md" rel="noopener noreferrer">Contribute</a>
+    <a href="https://github.com/dev-taosif-net/querithm/blob/main/SECURITY.md" rel="noopener noreferrer">Security</a>
+    <a href="https://github.com/dev-taosif-net/querithm/blob/main/docs/code-signing.md" rel="noopener noreferrer">Code signing</a>
+  </nav>
+</footer>
+<script src="app.js?v=2"></script>
 </body>
 </html>
