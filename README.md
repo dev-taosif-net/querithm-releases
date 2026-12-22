@@ -9,7 +9,7 @@
 
 Installers for [Querithm](https://querithm.app), an offline-first desktop SQL IDE for SQL Server,
 PostgreSQL, MySQL / MariaDB, Oracle Database, SQLite and DuckDB. The source code is at
-[dev-taosif-net/querithm](https://github.com/dev-taosif-net/querithm) (public at times). This repository holds only the download page and the
+[dev-taosif-net/querithm](https://github.com/dev-taosif-net/querithm), open source under GPL-3.0. This repository holds only the download page and the
 installers published under [Releases](https://github.com/dev-taosif-net/querithm-releases/releases).
 
 ## Download
